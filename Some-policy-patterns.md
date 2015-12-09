@@ -5,9 +5,9 @@ A retry policy instance can safely be used for multiple calls.  Each call to `.E
 ``` csharp
 var retryPolicy = Policy.Handle<Exception>().Retry(3);
 
-// Imagine Foo() encounters exceptions twice but succeeds on third try ...
+// Imagine Foo() encounters exceptions twice but succeeds on the third try ...
 retryPolicy.Execute(() => Foo()); 
- // ... Bar() still gets a full three tries.
+ // ... Bar() still gets a full three retries after the initial try.
 retryPolicy.Execute(() => Bar());
 ```
 
@@ -91,4 +91,4 @@ In the above examples, multiple threads may safely place calls at the same time.
 
 ## Async variants
 
-All of the above applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
+The above applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
