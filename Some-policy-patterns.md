@@ -1,6 +1,6 @@
 ## Re-using retry instances
 
-A retry policy instance can safely be used for multiple calls.  Each call to `.Execute(...)` establishes a new, independent underlying policy state.  
+A retry policy instance can safely be used for multiple calls.  Each call to `.Execute(...)` establishes new, independent underlying policy state.  
 
 ``` csharp
 var retryPolicy = Policy.Handle<Exception>().Retry(3);
@@ -36,7 +36,7 @@ public class SubsystemGateway()
 
 A circuit-breaker policy instance can be shared across multiple calls.  This can be used to make all calls break in common if they depend on the same underlying subsystem.  
 
-In the below example, the shared circuitBreaker means if multiple CallA failures cause the circuit to break, CallB calls can use that knowledge and also fail fast while the circuit is broken.
+In the below example, the shared circuit-breaker means if multiple CallA failures cause the circuit to break, CallB calls can use that knowledge and also fail fast while the circuit is broken.
 
 ``` csharp
 public class SubsystemGateway()
@@ -85,8 +85,10 @@ public class SubsystemGateway()
 
 ## Thread-safety
 
-Calls to `.Execute()` are thread-safe for both retry policy instances and circuit-breaker instances.  In the above SubsystemGateway examples, multiple threads may safely make calls at the same time.
+Calls to `.Execute()` are thread-safe for both retry policy instances and circuit-breaker instances.  
+
+In the above SubsystemGateway examples, multiple threads may safely place calls at the same time.
 
 ## Async variants
 
-The above information applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
+All the above applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
