@@ -11,7 +11,7 @@ retryPolicy.Execute(() => Foo());
 retryPolicy.Execute(() => Bar());
 ```
 
-Or:
+More generalised:
 
 ``` csharp
 public class SubsystemGateway()
@@ -57,7 +57,7 @@ public class SubsystemGateway()
 }
 ```
 
-Choose when to share circuit-breaker instances and when to have separate ones according to the pattern of failure you expect.
+Choose when and when not to share circuit-breaker instances according to the pattern of failure you expect.
 
 ## Nesting policies
 
@@ -87,8 +87,8 @@ public class SubsystemGateway()
 
 Calls to `.Execute()` are thread-safe for both retry policy instances and circuit-breaker instances.  
 
-In the above SubsystemGateway examples, multiple threads may safely place calls at the same time.
+In the above examples, multiple threads may safely place calls at the same time.
 
 ## Async variants
 
-All the above applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
+All of the above applies equally to `.ExecuteAsync(...)` variants as `.Execute(...)`
