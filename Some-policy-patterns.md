@@ -5,9 +5,9 @@ A retry policy instance can safely be used for multiple calls.  Each call to `.E
 ``` csharp
 var retryPolicy = Policy.Handle<Exception>().Retry(3);
 
-// Imagine this call encounters exceptions twice but succeeds on third try ...
+// Imagine Foo() encounters exceptions twice but succeeds on third try ...
 retryPolicy.Execute(() => Foo()); 
- // ... Bar still gets a full three tries.
+ // ... Bar() still gets a full three tries.
 retryPolicy.Execute(() => Bar());
 ```
 
