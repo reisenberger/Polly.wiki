@@ -4,8 +4,11 @@ A retry policy instance can be used for multiple calls.  Each call to `.Execute(
 
 ``` csharp
 var retryPolicy = Policy.Handle<Exception>().Retry(3);
-retryPolicy.Execute(() => Foo()); // Imagine this encounters exceptions twice but succeeds on third try ...
-retryPolicy.Execute(() => Bar()); // ... Bar still gets a full three tries.
+
+// Imagine this call encounters exceptions twice but succeeds on third try ...
+retryPolicy.Execute(() => Foo()); 
+ // ... Bar still gets a full three tries.
+retryPolicy.Execute(() => Bar());
 ```
 
 A fuller example:
@@ -38,16 +41,16 @@ In the below example, the shared circuitBreaker means if multiple CallA failures
 ``` csharp
 public class SubsystemGateway()
 {
-    var circuitBreaker = Policy.Handle<Exception>().CircuitBreaker(5, TimeSpan.FromSeconds(10));
+    var breaker = Policy.Handle<Exception>().CircuitBreaker(5, TimeSpan.FromSeconds(10));
 
     public SomeResult PlaceCallA()
     {
-        return circuitBreaker.Execute(() => PlaceCallAInternal());
+        return breaker.Execute(() => PlaceCallAInternal());
     }
 
     public SomeResult PlaceCallB()
     {
-        return circuitBreaker.Execute(() => PlaceCallBInternal());
+        return breaker.Execute(() => PlaceCallBInternal());
     }
 
     // ...
@@ -64,16 +67,16 @@ Calls through policies may be nested:
 public class SubsystemGateway()
 {
     var retryPolicy = Policy.Handle<Exception>().Retry(3);
-    var circuitBreaker = Policy.Handle<Exception>().CircuitBreaker(5, TimeSpan.FromSeconds(10));
+    var breaker = Policy.Handle<Exception>().CircuitBreaker(5, TimeSpan.FromSeconds(10));
 
     public SomeResult PlaceCallA()
     {
-        return retryPolicy.Execute(() => circuitBreaker.Execute(() => PlaceCallAInternal()));
+        return retryPolicy.Execute(() => breaker.Execute(() => PlaceCallAInternal()));
     }
 
     public SomeResult PlaceCallB()
     {
-        return retryPolicy.Execute(() => circuitBreaker.Execute(() => PlaceCallBInternal()));
+        return retryPolicy.Execute(() => breaker.Execute(() => PlaceCallBInternal()));
     }
 
     // ...
