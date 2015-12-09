@@ -34,7 +34,7 @@ public class SubsystemGateway()
 
 ## Re-using circuit-breaker instances
 
-A circuit-breaker policy instance can be shared across multiple calls.  This can be used to make all calls break in common if they depend on the same underlying subsystem.  
+A circuit-breaker policy instance can be shared across multiple calls.  This can be used to make all calls break in common if failure in one is likely to mean failure in another - for example they depend on availability of the same underlying subsystem.  
 
 In the below example, the shared circuit-breaker means if multiple CallA failures cause the circuit to break, CallB calls can use that knowledge and also fail fast while the circuit is broken.
 
