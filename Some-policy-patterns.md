@@ -89,7 +89,7 @@ Calls to `.Execute()` are thread-safe for both retry policy instances and circui
 
 In the above examples, multiple threads may safely place calls at the same time.
 
-The internal state of policy instances is thread-safe, but it is of course still possible to invoke non-thread-safe delegates. In the above examples, if `PlaceCallAInternal()` and `PlaceCallBInternal()` share and could corrupt each other's state, they remain un-thread-safe!
+The internal state of policy instances is thread-safe, but non-thread-safe delegates remain non-thread-safe. In the above examples, if `PlaceCallAInternal()` and `PlaceCallBInternal()` share and could corrupt each other's state, they remain non-thread-safe!
 
 ## Async variants
 
