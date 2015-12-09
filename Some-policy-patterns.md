@@ -1,6 +1,6 @@
 ## Re-using retry instances
 
-A retry policy instance can be used for multiple calls.  Each call to `.Execute(...)` establishes a new underlying policy state tracking the number of tries made and other state data.  
+A retry policy instance can safely be used for multiple calls.  Each call to `.Execute(...)` establishes a new, independent underlying policy state.  
 
 ``` csharp
 var retryPolicy = Policy.Handle<Exception>().Retry(3);
@@ -11,7 +11,7 @@ retryPolicy.Execute(() => Foo());
 retryPolicy.Execute(() => Bar());
 ```
 
-A fuller example:
+Or:
 
 ``` csharp
 public class SubsystemGateway()
